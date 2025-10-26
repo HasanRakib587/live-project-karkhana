@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\CardPaymentConfirmationMail;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
-use App\Mail\PaymentVerified;
+// use App\Mail\PaymentVerified;
 
 class SslCommerzController extends Controller
 {
@@ -111,12 +112,12 @@ class SslCommerzController extends Controller
             $order->transaction_reference = $validation['data']['bank_tran_id'] ?? $tran_id;
             $order->save();
 
-            // Send email
-            try {
-                Mail::to($order->customer->email)->send(new PaymentVerified($order));
-            } catch (\Throwable $e) {
-                Log::error('Error sending payment verified email: '.$e->getMessage());
-            }
+            //Send email
+            // try {
+            //     Mail::to($order->customer->email)->send(new CardPaymentConfirmationMail($order));
+            // } catch (\Throwable $e) {
+            //     Log::error('Error sending payment verified email: '.$e->getMessage());
+            // }
 
             // Auto login customer
             if ($order->customer_id) {
@@ -232,7 +233,8 @@ class SslCommerzController extends Controller
                 ]);
 
                 try {
-                    Mail::to($order->customer->email)->send(new PaymentVerified($order));
+                    dd($order);
+                    Mail::to($order->customer->email)->send(new CardPaymentConfirmationMail($order));
                 } catch (\Throwable $e) {
                     Log::error('Error sending IPN payment email: '.$e->getMessage());
                 }

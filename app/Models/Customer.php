@@ -15,7 +15,9 @@ class Customer extends Authenticatable
         "phone",
         "email",
         "email_verified_at",
-        "password"
+        "password",
+        'google_id',
+        'facebook_id'
     ];
 
     public function orders(){

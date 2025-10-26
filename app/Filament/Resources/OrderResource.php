@@ -190,6 +190,11 @@ class OrderResource extends Resource
     {
         return $table
             ->columns([
+
+                TextColumn::make('id')
+                        ->label('# Order')
+                        ->sortable()
+                        ->searchable(),
                 
                 TextColumn::make('customer.name')
                 ->label('Customer')
@@ -230,9 +235,9 @@ class OrderResource extends Resource
                     'cancelled'=> 'Cancelled',
                 ])->searchable()->sortable(),
 
-                TextColumn::make('currency')
-                ->searchable()
-                ->sortable(),
+                // TextColumn::make('currency')
+                // ->searchable()
+                // ->sortable(),
 
                 TextColumn::make('created_at')
                 ->label('Ordered')
@@ -251,11 +256,15 @@ class OrderResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\Action::make('view_invoice')
+                        ->label('Invoice')
+                        ->icon('heroicon-o-document')
+                        ->url(fn($record) => self::getUrl('invoice', ['record' => $record->id])),
                 ActionGroup::make([
                     Tables\Actions\ViewAction::make(),
                     Tables\Actions\EditAction::make(),
-                    Tables\Actions\DeleteAction::make(),
-                ]),
+                    Tables\Actions\DeleteAction::make(),                    
+                ]),                
 
             ])
             ->bulkActions([
@@ -284,6 +293,7 @@ class OrderResource extends Resource
             'create' => Pages\CreateOrder::route('/create'),
             // 'view' => Pages\ViewOrder::route('/{record}'),
             'edit' => Pages\EditOrder::route('/{record}/edit'),
+            'invoice' => Pages\Invoice::route('/{record}/invoice'),
         ];
     }
 }

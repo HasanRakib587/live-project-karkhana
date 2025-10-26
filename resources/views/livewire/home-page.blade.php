@@ -66,7 +66,7 @@
                 <div class="swiper-wrapper">
                     @foreach ($featuredProducts as $featuredProduct)
                         <!-- Slide 1 -->
-                        <div class="swiper-slide" wire:key="{{ $featuredProduct->id }}">
+                        <div class="swiper-slide" wire:key="fetured-{{ $featuredProduct->id }}">
                             <div class="card trending-card bg-primary text-light border-primary">
                                 <div class="row g-0">
                                     <div class="col-6 col-md-5 order-1">
@@ -90,15 +90,11 @@
                                                 </p>
                                                 <h4 class="card-title mb-3">
                                                     ৳<strong
-                                                        class="font-secondary mx-1">{{ $featuredProduct->price
-                                                                                                                                                                                                                                                                                                }}</strong>
+                                                        class="font-secondary mx-1">{{ $featuredProduct->price}}</strong>
+                                                    </strong>
                                                 </h4>
                                                 <div>
-                                                    <button type="button"
-                                                        class="font-primary fw-bolder btn btn-light text-dark rounded-0 px-5 py-3">
-                                                        <i class="bi bi-cart me-1"></i>
-                                                        Add to Cart
-                                                    </button>
+                                                    <livewire:add-to-cart-button :product_id="$featuredProduct->id" />
                                                 </div>
                                             </div>
                                         </div>

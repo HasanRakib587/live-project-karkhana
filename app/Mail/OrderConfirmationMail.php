@@ -9,18 +9,16 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class OrderPlaced extends Mailable
+class OrderConfirmationMail extends Mailable
 {
     use Queueable, SerializesModels;
-
-    public $order;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($order)
+    public function __construct()
     {
-        $this->order = $order;
+        //
     }
 
     /**
@@ -29,7 +27,7 @@ class OrderPlaced extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Order Placed - Karkhana',
+            subject: 'Order Confirmation Mail',
         );
     }
 
@@ -39,10 +37,7 @@ class OrderPlaced extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.orders.placed',
-            with: [
-                'url' => route('order.details', $this->order)
-            ]
+            view: 'view.name',
         );
     }
 

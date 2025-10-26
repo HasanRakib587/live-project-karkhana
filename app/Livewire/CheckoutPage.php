@@ -2,12 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Mail\CashOnDeliveryConfirmationMail;
 use App\Models\Order;
 use App\Models\Address;
 use Livewire\Component;
-use App\Mail\OrderPlaced;
+// use App\Mail\OrderPlaced;
+// use App\Mail\PaymentVerified;
 use Livewire\Attributes\Title;
 use App\Helpers\CartManagement;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 #[Title('Checkout | KARKHANA')]
@@ -71,10 +74,14 @@ class CheckoutPage extends Component
         $order->save();
         $address->order_id = $order->id;
         $address->save();
+        // dd($cart_items);
         $order->items()->createMany($cart_items);
 
         // clear the cart from cookie when the order record is created; but don't mark paid yet
         CartManagement::clearCartItems();
+
+        // ✅ Re-fetch order with all relationships
+        $order = Order::with(['items.product', 'address', 'customer'])->find($order->id);
 
         // Decide redirect according payment method
         if ($this->payment_method === 'cod') {
@@ -82,6 +89,12 @@ class CheckoutPage extends Component
             $order->save();
 
             //here a mail will be sent
+            // Send email (COD)
+            try {
+                Mail::to($order->customer->email)->send(new CashOnDeliveryConfirmationMail($order));
+            } catch (\Throwable $e) {
+                Log::error('Error sending payment verified email: '.$e->getMessage());
+            }
 
             session(['order_success' => true]);
 

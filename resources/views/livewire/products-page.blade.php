@@ -5,15 +5,13 @@
             <div class="col-md-12 my-5">
                 <h1 class="font-primary fw-bolder">Product</h1>
             </div>
-
-            {{-- {{ json_encode($selected_categories) }} --}}
             <div class="filter d-flex justify-content-between">
                 {{-- Category Sort --}}
                 <ul class="list-unstyled px-3 d-flex">
                     @foreach ($categories as $category)
-                        <li class="px-3" wire:key="{{ $category->id }}">
-                            <label for="{{ $category->slug }}" class="">
-                                <input type="checkbox" wire:model.live="selected_categories" id="{{ $category->slug }}"
+                        <li class="px-3 form-check" wire:key="{{ $category->id }}">
+                            <label for="{{ $category->slug }}" class="form-check-label">
+                                <input class="form-check-input" type="checkbox" wire:model.live="selected_categories" id="{{ $category->slug }}"
                                     value="{{ $category->id }}" class="">
                                 <span class="text-Dark">{{ $category->name }}</span>
                             </label>
@@ -34,7 +32,7 @@
                 </ul> --}}
                 {{-- Price Sort --}}
                 <div class="">
-                    <select wire:model.live="sort" class="">
+                    <select class="form-select" wire:model.live="sort" class="">
                         <option value="latest">Sort by latest</option>
                         <option value="price">Sort by Price</option>
                     </select>
@@ -58,8 +56,9 @@
                                 </p>
                                 <button wire:click="addToCart({{ $product->id }})"
                                     class="font-primary btn btn-outline-primary text-light">
-                                    <span wire:loading.remove wire:target="addToCart({{ $product->id }})">Add to Bag</span>
-                                    <span wire:loading wire:target="addToCart({{ $product->id }})">Adding</span>
+                                    <span wire:loading.remove wire:target="addToCart({{ $product->id }})">Add to
+                                        Bag</span>
+                                    <span wire:loading wire:target="addToCart({{ $product->id }})">Adding...</span>
                                 </button>
                             </div>
                         </div>
@@ -71,7 +70,6 @@
                 {{ $products->links('pagination::bootstrap-5') }}
             </div>
             <!-- Pagination End -->
-
         </div>
     </div>
 </section>

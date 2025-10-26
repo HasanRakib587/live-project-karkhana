@@ -18,6 +18,7 @@ use App\Livewire\Auth\ResetPasswordPage;
 use App\Livewire\Auth\ForgotPasswordPage;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\SocialiteController;
 use App\Http\Controllers\SslCommerzController;
 use App\Http\Middleware\VerifySslcommerzIp;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -26,6 +27,14 @@ Route::get('/', HomePage::class)->name('home');
 Route::get('/products', ProductsPage::class)->name('all.products');
 Route::get('/products/{slug}', ProductDetailPage::class)->name('product.detail');
 Route::get('/cart', CartPage::class)->name('cartPage');
+
+Route::get('/auth/redirection/{provider}', [SocialiteController::class, 'authProviderRedirect'])
+        ->name('auth.redirection');
+
+Route::get('auth/{provider}/callback', [SocialiteController::class, 'socialAuthentication'])
+        ->name('auth.callback');
+
+
 
 Route::middleware('guest')->group(function(){
     Route::get('/login', LoginPage::class)->name('login');
@@ -40,9 +49,7 @@ Route::middleware('auth:customer')->group(function(){
         Auth::logout();
         return redirect('/');
     });
-
-    Route::post('/checkout', [CheckoutController::class, 'placeOrder'])->name('checkout.place');
-
+    
     Route::get('/checkout', CheckoutPage::class)->name('checkout');
     Route::get('/my-orders', MyOrdersPage::class)->name('my.orders');
     Route::get('/my-orders/{order_id}', MyOrderDetailPage::class)->name('order.details');
